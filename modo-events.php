@@ -1536,9 +1536,7 @@ if (!class_exists('ModoEvents')) {
         private static function icsHost(): string
         {
             $host = '';
-            $siteUrl = class_exists('\Core\Router')
-                ? (string) \Core\Router::getSiteUrl()
-                : (function_exists('get_site_url') ? (string) get_site_url() : '');
+            $siteUrl = class_exists('\Core\Router') ? (string) \Core\Router::getSiteUrl() : '';
             if ($siteUrl !== '') {
                 $host = (string) parse_url($siteUrl, PHP_URL_HOST);
             }
@@ -2267,9 +2265,7 @@ if (!class_exists('ModoEvents')) {
 
         private static function icsUrl(int $eventId, bool $all = false): string
         {
-            $base = class_exists('\Core\Router')
-                ? (string) \Core\Router::getSiteUrl()
-                : (function_exists('get_site_url') ? (string) get_site_url() : '/');
+            $base = class_exists('\Core\Router') ? (string) \Core\Router::getSiteUrl() : '';
             $base = rtrim($base, '/');
             $query = $all || $eventId <= 0
                 ? 'modo_events_ics=all'
