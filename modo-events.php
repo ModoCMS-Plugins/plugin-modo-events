@@ -7,6 +7,7 @@
  * Author URI: https://ko-fi.com/multicolorplugins
  * Plugin URI: https://github.com/ModoCMS-Plugins/plugin-modo-events
  * Text Domain: modo-events
+ * Credits: Events Calendar by risingisland (functional inspiration).
  *
  * @package ModoEvents
  */

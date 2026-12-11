@@ -10,10 +10,24 @@
   "license": "MIT",
   "description": "Kalendarz wydarzeń z widokiem listy, siatki i miesiąca, cyklicznością, kategoriami, eksportem ICS i danymi strukturalnymi JSON-LD.",
   "description_en": "Events calendar with list, grid and month views, recurrence, categories, ICS export and JSON-LD structured data.",
-  "languages": ["pl", "en"],
-  "tags": ["events", "calendar"],
+  "languages": [
+    "pl",
+    "en"
+  ],
+  "tags": [
+    "events",
+    "calendar"
+  ],
   "requires": {
     "php": ">=8.0",
     "modo": ">=3.0"
-  }
+  },
+  "credits": [
+    {
+      "name": "Events Calendar",
+      "author": "risingisland",
+      "url": "https://github.com/GetSimpleCMS-CE-plugins/plugin-Events_Calendar",
+      "note": "Functional inspiration only; independent implementation for Modo CMS."
+    }
+  ]
 }

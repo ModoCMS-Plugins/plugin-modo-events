@@ -221,6 +221,10 @@ the tables above and delete the `mev_*` rows from `settings`.
 
 ---
 
+## Credits
+
+- **Events Calendar** — **risingisland**, [repo](https://github.com/GetSimpleCMS-CE-plugins/plugin-Events_Calendar). Functional inspiration only; the Modo CMS implementation was written independently and does not copy the original code.
+
 ## 11. License
 
 MIT — see [LICENSE](LICENSE).

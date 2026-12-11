@@ -227,6 +227,10 @@ powyższe tabele oraz wpisy `mev_*` z tabeli `settings`.
 
 ---
 
+## Inspiracja
+
+- **Events Calendar** — **risingisland**, [repo](https://github.com/GetSimpleCMS-CE-plugins/plugin-Events_Calendar). Inspiracja funkcjonalna; implementacja dla Modo CMS została napisana od zera i nie kopiuje kodu oryginału.
+
 ## 11. Licencja
 
 MIT — szczegóły w pliku [LICENSE](LICENSE).
