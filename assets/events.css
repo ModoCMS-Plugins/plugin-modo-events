@@ -1,0 +1,437 @@
+/* Modo Events – frontend styles. All assets are local; no CDN or build step. */
+
+.mev-events {
+    --mev-accent: #2563eb;
+    --mev-border: rgba(15, 23, 42, .12);
+    --mev-surface: var(--bg-surface, #ffffff);
+    --mev-text: var(--text-main, #0f172a);
+    --mev-muted: var(--text-muted, #64748b);
+    --mev-radius: 14px;
+    color: var(--mev-text);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.mev-events *,
+.mev-events *::before,
+.mev-events *::after {
+    box-sizing: border-box;
+}
+
+.mev-sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------------------------------------------------------------- list/grid */
+
+.mev-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+}
+
+.mev-li {
+    margin: 0;
+    padding: 0;
+}
+
+.mev-event,
+.mev-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--mev-border);
+    border-radius: var(--mev-radius);
+    background: var(--mev-surface);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+
+.mev-event__media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: rgba(15, 23, 42, .06);
+}
+
+.mev-event__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    padding: 18px;
+}
+
+.mev-event__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mev-event__date {
+    margin: 0;
+    color: var(--mev-accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+.mev-event__title {
+    margin: 0;
+    font-size: 1.2em;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.mev-event__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 0;
+    color: var(--mev-muted);
+    font-size: 13px;
+}
+
+.mev-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.mev-badge {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--mev-cat, var(--mev-accent));
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.mev-event__address {
+    margin: 0;
+    color: var(--mev-muted);
+    font-size: 13px;
+}
+
+.mev-event__desc {
+    color: var(--mev-text);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.mev-event__desc > :first-child {
+    margin-top: 0;
+}
+
+.mev-event__desc > :last-child {
+    margin-bottom: 0;
+}
+
+.mev-event__desc img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.mev-event__desc a {
+    color: var(--mev-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.mev-event__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+.mev-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 13px;
+    border: 1px solid var(--mev-accent);
+    border-radius: 8px;
+    background: var(--mev-accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.mev-btn:hover,
+.mev-btn:focus-visible {
+    filter: brightness(.94);
+    color: #fff;
+}
+
+.mev-btn--ghost {
+    background: transparent;
+    color: var(--mev-accent);
+}
+
+.mev-btn--ghost:hover,
+.mev-btn--ghost:focus-visible {
+    background: color-mix(in srgb, var(--mev-accent) 10%, transparent);
+    color: var(--mev-accent);
+}
+
+.mev-more {
+    display: none;
+    align-self: flex-start;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--mev-accent);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+.mev-js .mev-more {
+    display: inline-flex;
+}
+
+.mev-event__desc.is-collapsed {
+    display: none;
+}
+
+.mev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+.mev-events--empty .mev-empty {
+    margin: 0;
+    padding: 18px;
+    border: 1px dashed var(--mev-border);
+    border-radius: var(--mev-radius);
+    color: var(--mev-muted);
+    text-align: center;
+}
+
+/* ------------------------------------------------------------------ calendar */
+
+.mev-calendar {
+    padding: 14px;
+    border: 1px solid var(--mev-border);
+    border-radius: var(--mev-radius);
+    background: var(--mev-surface);
+}
+
+.mev-calendar__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.mev-calendar__title {
+    margin: 0;
+    font-size: 1.15em;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.mev-calendar__nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--mev-border);
+    border-radius: 10px;
+    color: var(--mev-text);
+    font-size: 26px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.mev-calendar__nav:hover,
+.mev-calendar__nav:focus-visible {
+    border-color: var(--mev-accent);
+    color: var(--mev-accent);
+}
+
+.mev-calendar__scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mev-calendar__table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.mev-calendar__table th {
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--mev-border);
+    color: var(--mev-muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.mev-calendar__table td {
+    height: 96px;
+    padding: 5px;
+    border: 1px solid var(--mev-border);
+    vertical-align: top;
+    overflow: hidden;
+}
+
+.mev-calendar__day {
+    cursor: default;
+}
+
+.mev-calendar__day:focus-visible {
+    outline: 2px solid var(--mev-accent);
+    outline-offset: -2px;
+}
+
+.mev-calendar__day.is-empty {
+    background: rgba(148, 163, 184, .08);
+}
+
+.mev-calendar__day.is-today {
+    box-shadow: inset 0 0 0 2px var(--mev-accent);
+}
+
+.mev-calendar__daynum {
+    margin-bottom: 3px;
+    color: var(--mev-muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.is-today .mev-calendar__daynum {
+    color: var(--mev-accent);
+}
+
+.mev-calendar__events {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mev-calendar__event {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 2px 4px 2px 6px;
+    border-left: 3px solid var(--mev-cat, var(--mev-accent));
+    border-radius: 3px;
+    background: rgba(148, 163, 184, .12);
+    font-size: 11px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.mev-calendar__time {
+    color: var(--mev-muted);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.mev-calendar__link,
+.mev-calendar__eventtitle {
+    color: var(--mev-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mev-calendar__link:hover,
+.mev-calendar__link:focus-visible {
+    color: var(--mev-accent);
+    text-decoration: underline;
+}
+
+.mev-calendar__footer {
+    margin: 10px 0 0;
+    color: var(--mev-muted);
+    font-size: 13px;
+    text-align: right;
+}
+
+.mev-calendar__footer a {
+    color: var(--mev-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mev-calendar__footer a:hover,
+.mev-calendar__footer a:focus-visible {
+    text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- responsive */
+
+@media (max-width: 640px) {
+    .mev-event__body {
+        padding: 14px;
+    }
+
+    .mev-calendar {
+        padding: 8px;
+    }
+
+    .mev-calendar__table {
+        min-width: 560px;
+    }
+
+    .mev-calendar__table td {
+        height: 84px;
+    }
+
+    .mev-calendar__event {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mev-events *,
+    .mev-events *::before,
+    .mev-events *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
